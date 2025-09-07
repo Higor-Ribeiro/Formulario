@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário</title>
+    <link rel="stylesheet" href="estilos/style.css">
+</head>
+<body>
+    <div id="modo">
+        <svg id="modos" onclick="modo()" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <style>
+            /* padrão: sol aparece */
+            #moon { display: none; }
+            @media (prefers-color-scheme: dark) {
+            #sun { display: none; }
+            #moon { display: inline; }
+            }
+        </style>
+        <circle id="sun" cx="12" cy="12" r="4"/>
+        <path id="sun" d="M12 2v2M12 20v2M4 12H2M22 12h-2M5.64 5.64 4.22 4.22M19.78 19.78l-1.42-1.42M18.36 5.64l1.42-1.42M4.22 19.78l1.42-1.42"/>
+        <path id="moon" d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>
+        </svg>
+    </div>
+    <main>
+        <nav>
+            <h1>Cadastro de Novo Paciente</h1>
+            <p>Preencha o formulário para agendar sua consulta</p>
+        </nav>
+        <section>
+            <h2>Nome</h2>
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" name="nome" id="nome" placeholder="Digite seu NOME">
+            </div>
+
+            <div class="campo">
+                <label for="sobnome">Sobrenome</label>
+                <input type="text" name="sobnome" id="sobnome" placeholder="Digite seu SOBRENOME">
+            </div>
+            <h2>E-mail</h2>
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" name="email" id="email" placeholder="Exemplo: MeuE-mail@gmail.com">
+            </div> 
+            <h2>Gênero</h2>
+            <div class="campo">
+                <label for="genero">Genero</label>
+                <select name="genero" id="genero">
+                    <option value="">Selecione</option>
+                    <option value="masculino">Masculino</option>
+                    <option value="feminino">Feminino</option>
+                    <option value="outro">Outro</option>
+                </select>
+            </div>
+            <h2>Data de nascimento</h2>
+            <div class="campo">
+                <label for="data">Data</label>
+                <input type="date" name="data" id="data">
+            </div>
+        </section>
+    </main>
+<script>
+const escuro = {
+    '--cor1':'rgb(130, 130, 130)',
+    '--cor2':'rgb(70, 70, 70)',
+    '--cor3':'rgb(50,50, 50)',
+    '--sombra':'rgba(0, 0, 0, 0.418)'
+}
+
+const claro = {
+    '--cor1':'rgb(255, 255, 255)',
+    '--cor2':'rgb(240, 240, 240)',
+    '--cor3':'rgb(190, 190, 190)',
+    '--sombra':'rgba(0, 0, 0, 0.340)'
+}
+
+document.body.dataset.tema = 'claro';
+
+function modo() {
+    const tema = document.body.dataset.tema;
+    const cores = tema === 'escuro' ? claro : escuro;
+
+    for (let variavel in cores) {
+        document.documentElement.style.setProperty(variavel, cores[variavel]);
+    }
+
+    document.body.dataset.tema = tema === 'escuro' ? 'claro' : 'escuro';
+}
+</script>
+
+</body>
+</html>
