@@ -1,9 +1,9 @@
 @charset "UTF-8";
 
 :root{
-    --cor1:rgb(255, 255, 255);
-    --cor2:rgb(240, 240, 240);
-    --cor3:rgb(190, 190, 190);
+    --cor1:#ffffff;
+    --cor2:rgb(100, 220, 255);
+    --cor3:rgb(100, 100, 255);
     --sombra:rgba(0, 0, 0, 0.418);
 }
 *{
